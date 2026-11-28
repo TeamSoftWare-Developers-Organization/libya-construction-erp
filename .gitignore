@@ -30,6 +30,7 @@ venv/
 web-dashboard-react/node_modules/
 web-dashboard-react/dist/
 web-dashboard-react/build/
+*.tsbuildinfo
 npm-debug.log*
 
 # Flutter / Dart

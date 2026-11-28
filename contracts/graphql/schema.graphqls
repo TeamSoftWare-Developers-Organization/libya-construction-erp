@@ -1,57 +1,92 @@
+scalar BigDecimal
+scalar Date
 scalar DateTime
 scalar Decimal
 
-type Query {
-  health: String!
-  projects: [Project!]!
-  project(id: ID!): Project
-  chartOfAccounts(level: Int): [Account!]!
-  journalEntries(projectId: ID): [JournalEntry!]!
+enum Currency {
+    LYD
+    USD
+    EUR
 }
 
-type Mutation {
-  createProject(input: CreateProjectInput!): Project!
-  postJournalEntry(input: PostJournalEntryInput!): JournalEntry!
-}
-
-type Project {
-  id: ID!
-  code: String!
-  name: String!
-  clientName: String!
-  contractValueLyd: Decimal!
-  status: String!
-  createdAt: DateTime
+enum AccountType {
+    ASSET
+    LIABILITY
+    EQUITY
+    REVENUE
+    EXPENSE
 }
 
 type Account {
-  id: ID!
-  code: String!
-  nameAr: String!
-  level: Int!
-  parentCode: String
-  balanceLyd: Decimal!
+    id: ID!
+    code: String!
+    name: String!
+    level: Int!
+    type: AccountType!
+    parent: Account
+}
+
+type FinancialSummary {
+    projectId: ID!
+    projectName: String!
+    contractValueLyd: BigDecimal!
+    totalRevenueLyd: BigDecimal!
+    totalExpensesLyd: BigDecimal!
+    netProfitLyd: BigDecimal!
+    profitMarginPct: BigDecimal!
+}
+
+type Project {
+    id: ID!
+    code: String!
+    name: String!
+    clientName: String!
+    contractValueLyd: BigDecimal!
+    status: String!
+    createdAt: DateTime
 }
 
 type JournalEntry {
-  id: ID!
-  referenceNo: String!
-  description: String!
-  totalAmountLyd: Decimal!
-  postedAt: DateTime!
+    id: ID!
+    projectId: ID
+    referenceNo: String!
+    entryDate: Date!
+    description: String!
+    totalAmountLyd: BigDecimal!
+    automated: Boolean!
 }
 
 input CreateProjectInput {
-  code: String!
-  name: String!
-  clientName: String!
-  contractValueLyd: Decimal!
+    code: String!
+    name: String!
+    clientName: String!
+    contractValueLyd: BigDecimal!
 }
 
 input PostJournalEntryInput {
-  projectId: ID
-  description: String!
-  amountLyd: Decimal!
-  debitAccountCode: String!
-  creditAccountCode: String!
+    projectId: ID
+    description: String!
+    amountLyd: BigDecimal!
+    debitAccountCode: String!
+    creditAccountCode: String!
+}
+
+type Query {
+    health: String!
+    # استعلامات المحاسبة والإدارة العليا (تُقرأ من Redis / Read Model)
+    chartOfAccounts(level: Int): [Account!]!
+    projectFinancialSummary(projectId: ID!): FinancialSummary!
+    allProjectsFinancialDashboard: [FinancialSummary!]!
+    # استعلامات المشاريع والقيود
+    projects: [Project!]!
+    project(id: ID!): Project
+    journalEntries(projectId: ID): [JournalEntry!]!
+}
+
+type Mutation {
+    # أوامر المحاسبة والمستخلصات (تُنفذ عبر CommandBus)
+    createAccount(parentId: ID, code: String!, name: String!, level: Int!, type: AccountType!): ID!
+    approveProgressInvoice(invoiceId: ID!): ID!
+    createProject(input: CreateProjectInput!): Project!
+    postJournalEntry(input: PostJournalEntryInput!): JournalEntry!
 }

@@ -2,9 +2,9 @@ spring:
   application:
     name: libya-construction-erp-core
   datasource:
-    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/libya_erp}
-    username: ${SPRING_DATASOURCE_USERNAME:erp_user}
-    password: ${SPRING_DATASOURCE_PASSWORD:erp_password_change_me}
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/construction_erp}
+    username: ${SPRING_DATASOURCE_USERNAME:erp_admin}
+    password: ${SPRING_DATASOURCE_PASSWORD:StrongPassword2026!}
   jpa:
     hibernate:
       ddl-auto: validate
@@ -14,10 +14,13 @@ spring:
   data:
     redis:
       host: ${SPRING_DATA_REDIS_HOST:localhost}
-      port: 6379
+      port: ${SPRING_DATA_REDIS_PORT:6379}
+      password: ${SPRING_DATA_REDIS_PASSWORD:RedisPass2026!}
   rabbitmq:
     host: ${SPRING_RABBITMQ_HOST:localhost}
-    port: 5672
+    port: ${SPRING_RABBITMQ_PORT:5672}
+    username: ${SPRING_RABBITMQ_USERNAME:erp_mq}
+    password: ${SPRING_RABBITMQ_PASSWORD:MqPass2026!}
   graphql:
     graphiql:
       enabled: true
