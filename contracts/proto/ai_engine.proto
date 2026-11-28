@@ -1,0 +1,57 @@
+syntax = "proto3";
+
+package erp.ai;
+
+option java_multiple_files = true;
+option java_package = "com.erp.infrastructure.grpc";
+option java_outer_classname = "AiEngineProto";
+
+service AiEngineService {
+  rpc PredictProjectCost (CostPredictionRequest) returns (CostPredictionResponse);
+  rpc OptimizeResources (ResourceOptimizationRequest) returns (ResourceOptimizationResponse);
+  rpc DetectFinancialAnomaly (AnomalyCheckRequest) returns (AnomalyCheckResponse);
+}
+
+message CostPredictionRequest {
+  string project_id = 1;
+  string project_type = 2;
+  double total_area_sqm = 3;
+  string region = 4;
+  repeated BoqItemInput boq_items = 5;
+}
+
+message BoqItemInput {
+  string item_code = 1;
+  double quantity = 2;
+  string unit = 3;
+}
+
+message CostPredictionResponse {
+  double estimated_cost_lyd = 1;
+  double confidence_lower = 2;
+  double confidence_upper = 3;
+  string model_version = 4;
+}
+
+message ResourceOptimizationRequest {
+  string project_id = 1;
+  int32 horizon_days = 2;
+}
+
+message ResourceOptimizationResponse {
+  bool feasible = 1;
+  string summary = 2;
+}
+
+message AnomalyCheckRequest {
+  string entry_id = 1;
+  double amount_lyd = 2;
+  string account_code = 3;
+  string vendor_id = 4;
+}
+
+message AnomalyCheckResponse {
+  bool is_anomaly = 1;
+  double anomaly_score = 2;
+  string reason = 3;
+}

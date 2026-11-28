@@ -1,0 +1,57 @@
+scalar DateTime
+scalar Decimal
+
+type Query {
+  health: String!
+  projects: [Project!]!
+  project(id: ID!): Project
+  chartOfAccounts(level: Int): [Account!]!
+  journalEntries(projectId: ID): [JournalEntry!]!
+}
+
+type Mutation {
+  createProject(input: CreateProjectInput!): Project!
+  postJournalEntry(input: PostJournalEntryInput!): JournalEntry!
+}
+
+type Project {
+  id: ID!
+  code: String!
+  name: String!
+  clientName: String!
+  contractValueLyd: Decimal!
+  status: String!
+  createdAt: DateTime
+}
+
+type Account {
+  id: ID!
+  code: String!
+  nameAr: String!
+  level: Int!
+  parentCode: String
+  balanceLyd: Decimal!
+}
+
+type JournalEntry {
+  id: ID!
+  referenceNo: String!
+  description: String!
+  totalAmountLyd: Decimal!
+  postedAt: DateTime!
+}
+
+input CreateProjectInput {
+  code: String!
+  name: String!
+  clientName: String!
+  contractValueLyd: Decimal!
+}
+
+input PostJournalEntryInput {
+  projectId: ID
+  description: String!
+  amountLyd: Decimal!
+  debitAccountCode: String!
+  creditAccountCode: String!
+}

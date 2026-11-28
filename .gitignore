@@ -1,0 +1,45 @@
+# OS & IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.iml
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Java / Spring Boot / Maven
+core-backend-spring/target/
+*.jar
+*.war
+*.class
+
+# Python / FastAPI
+ai-engine-fastapi/__pycache__/
+ai-engine-fastapi/**/__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# React / Node
+web-dashboard-react/node_modules/
+web-dashboard-react/dist/
+web-dashboard-react/build/
+npm-debug.log*
+
+# Flutter / Dart
+mobile-field-flutter/.dart_tool/
+mobile-field-flutter/build/
+mobile-field-flutter/.flutter-plugins
+mobile-field-flutter/.flutter-plugins-dependencies
+mobile-field-flutter/.packages
+
+# Logs & Temp
+*.log
+logs/
+tmp/

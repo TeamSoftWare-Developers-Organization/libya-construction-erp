@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: libya-construction-erp-core
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/libya_erp}
+    username: ${SPRING_DATASOURCE_USERNAME:erp_user}
+    password: ${SPRING_DATASOURCE_PASSWORD:erp_password_change_me}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+  data:
+    redis:
+      host: ${SPRING_DATA_REDIS_HOST:localhost}
+      port: 6379
+  rabbitmq:
+    host: ${SPRING_RABBITMQ_HOST:localhost}
+    port: 5672
+  graphql:
+    graphiql:
+      enabled: true
+
+grpc:
+  client:
+    ai-engine:
+      address: static://${AI_ENGINE_GRPC_HOST:localhost}:${AI_ENGINE_GRPC_PORT:50051}
+      negotiationType: plaintext
+
+server:
+  port: 8080
